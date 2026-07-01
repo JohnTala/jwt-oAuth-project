@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game App - Sign Up</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1e293b;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 400px;
+            background: #334155;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #22c55e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        .footer {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .footer a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Create Your Gamer Account</h2>
+
+    <form id="signupForm">
+
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create password" required>
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirmPassword" placeholder="Confirm password" required>
+
+        <label>Select Avatar</label>
+        <select name="avatar">
+            <option value="Knight">Knight ⚔️</option>
+            <option value="Wizard">Wizard 🧙</option>
+            <option value="Ninja">Ninja 🥷</option>
+            <option value="Robot">Robot 🤖</option>
+        </select>
+
+        <button type="submit">Sign Up</button>
+
+        <div class="footer">
+            Are you a member?
+            <a href="/login">Log In</a>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+const form = document.getElementById("signupForm");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const doc = {
+        username: form.username.value,
+        email: form.email.value,
+        password: form.password.value,
+        confirmPassword: form.confirmPassword.value,
+        avatar: form.avatar.value
+    };
+
+    
+    if (doc.password !== doc.confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    // remove confirmPassword before sending to backend
+    delete doc.confirmPassword;
+
+    console.log(doc);
+
+    try {
+        const resp = await fetch('/signup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(doc)
+        });
+
+        const data = await resp.json();
+
+        if (data.user) {
+            console.log("User created:", data.user._id);
+            alert(`${data.user.username} is signed up `)
+            window.location.replace('/');
+        } else if (data.errors) {
+            alert("Signup failed");
+            console.log(data.errors);
+        }
+
+    } catch (err) {
+        console.log("Network error:", err);
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Login</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+        }
+
+        .login-container{
+            width:380px;
+            background:#ffffff;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,.3);
+        }
+
+        h1{
+            text-align:center;
+            color:#2563eb;
+            margin-bottom:20px;
+        }
+
+        p{
+            text-align:center;
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:6px;
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-bottom:18px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:16px;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#2563eb;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:6px;
+            background:#2563eb;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .footer{
+            margin-top:20px;
+            text-align:center;
+        }
+
+        .footer a{
+            color:#2563eb;
+            text-decoration:none;
+        }
+
+        #message{
+            margin-top:15px;
+            text-align:center;
+            font-weight:bold;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="login-container">
+
+    <h1>🎮 Game Portal</h1>
+
+    <p>Log in to continue your adventure</p>
+
+    <form id="loginForm">
+
+        <label>Username</label>
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter your username"
+            required
+        >
+
+        <label>Password</label>
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <div id="message"></div>
+
+    <div class="footer">
+        Don't have an account?
+        <a href="/signup">Create one</a>
+    </div>
+
+</div>
+
+<script>
+
+const form = document.getElementById('loginForm');
+const message = document.getElementById('message');
+
+form.addEventListener('submit', async (e)=>{
+
+    e.preventDefault();
+
+    const doc = {
+        username: form.username.value,
+        password: form.password.value
+    };
+
+    try{
+
+        const response = await fetch('/login',{
+
+            method:'POST',
+
+            headers:{
+                'Content-Type':'application/json'
+            },
+
+            body:JSON.stringify(doc)
+
+        });
+
+        const data = await response.json();
+
+        if(data.user){
+
+            console.log(`${data.user._id} is logged in`);
+            alert(`${data.user.username} is logged in`);
+
+            window.location.replace('/');
+
+        }else if(data.errors){
+
+            alert('Login failed');
+            console.log(data.errors);
+
+        }
+
+    }catch(err){
+
+        console.error(err);
+        message.textContent = 'Unable to connect to the server.';
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
